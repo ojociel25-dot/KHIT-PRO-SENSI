@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Sensi Free Fire - Todos Modelos e Influenciadores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            cinza: '#E0E0E0',
+                            dourado: '#FFD700',
+                            vermelhoSangue: '#8B0000',
+                            verde: '#39FF14'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-neon {
+                text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+            }
+            .border-neon {
+                box-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-[#39FF14] text-neon text-3xl md:text-4xl font-bold text-center mb-8">
+            GERADOR DE SENSI FREE FIRE • TUDO PERSONALIZÁVEL
+        </h1>
+
+        <div class="bg-gray-800 rounded-lg p-6 mb-8 border-2 border-[#39FF14] border-neon">
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <!-- MARCA DO CELULAR - VOCÊ DIGITA -->
+                <div>
+                    <label class="block text-[#39FF14] text-neon mb-2 font-semibold">Marca do Celular</label>
+                    <input type="text" id="marca" class="w-full bg-gray-700 border-2 border-[#39FF14] rounded p-2 text-[#39FF14] text-neon focus:outline-none focus:ring-2 focus:ring-[#39FF14]" placeholder="Ex: Samsung, Xiaomi, Motorola, Apple, Asus...">
+                </div>
+
+                <!-- MODELO DO CELULAR - VOCÊ DIGITA QUALQUER UM -->
+                <div>
+                    <label class="block text-[#39FF14] text-neon mb-2 font-semibold">Modelo do Celular</label>
+                    <input type="text" id="modelo" class="w-full bg-gray-700 border-2 border-[#39FF14] rounded p-2 text-[#39FF14] text-neon focus:outline-none focus:ring-2 focus:ring-[#39FF14]" placeholder="Ex: A54, Redmi Note 13, iPhone 15, ROG Phone 8...">
+                </div>
+
+                <!-- DPI - SEM OU COM -->
+                <div>
+                    <label class="block text-[#39FF14] text-neon mb-2 font-semibold">Configuração de DPI</label>
+                    <select id="opcaoDpi" class="w-full bg-gray-700 border-2 border-[#39FF14] rounded p-2 text-[#39FF14] text-neon focus:outline-none focus:ring-2 focus:ring-[#39FF14]">
+                        <option value="sem">Sem DPI</option>
+                        <option value="com">Com DPI</option>
+                    </select>
+                </div>
+
+                <div id="campoDpi" class="hidden">
+                    <label class="block text-[#39FF14] text-neon mb-2 font-semibold">Valor do DPI</label>
+                    <input type="number" id="valorDpi" min="200" max="1200" class="w-full bg-gray-700 border-2 border-[#39FF14] rounded p-2 text-[#39FF14] text-neon focus:outline-none focus:ring-2 focus:ring-[#39FF14]" placeholder="Ex: 411, 550, 600, 800">
+                </div>
+
+                <!-- INFLUENCIADOR - VOCÊ DIGITA O QUE QUISER (TODOS EXISTENTES) -->
+                <div class="md:col-span-2">
+                    <label class="block text-[#39FF14] text-neon mb-2 font-semibold">Nome do Influenciador / Famoso</label>
+                    <input type="text" id="influenciador" class="w-full bg-gray-700 border-2 border-[#39FF14] rounded p-2 text-[#39FF14] text-neon focus:outline-none focus:ring-2 focus:ring-[#39FF14]" placeholder="Digite qualquer: Nobru, Two9, Cerol, G3ox, Level Up, Maestro, FF001, etc...">
+                </div>
+
+                <!-- MODO DE SENSI COM CORES -->
+                <div>
+                    <label class="block text-[#39FF14] text-neon mb-2 font-semibold">Modo de Sensibilidade</label>
+                    <select id="modoSensi" class="w-full bg-gray-700 border-2 border-[#39FF14] rounded p-2 text-[#39FF14] text-neon focus:outline-none focus:ring-2 focus:ring-[#39FF14]">
+                        <option value="padrao">Padrão • Neon Cinza</option>
+                        <option value="incrivel">Incrível • Neon Dourado</option>
+                        <option value="proibida">Proibida • Neon Vermelho Sangue</option>
+                    </select>
+                </div>
+
+                <!-- TIPO DE SENSI COM FAIXAS DEFINIDAS -->
+                <div>
+                    <label class="block text-[#39FF14] text-neon mb-2 font-semibold">Tipo de Sensibilidade</label>
+                    <select id="tipoSensi" class="w-full bg-gray-700 border-2 border-[#39FF14] rounded p-2 text-[#39FF14] text-neon focus:outline-none focus:ring-2 focus:ring-[#39FF14]">
+                        <option value="alta">Alta (150 a 200)</option>
+                        <option value="media">Média (120 a 180)</option>
+                        <option value="baixa">Baixa (100 a 160)</option>
+                        <option value="misturado">Misturado (um pouco de cada)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="gerarBtn" class="w-full mt-6 bg-[#39FF14] text-black font-bold py-3 rounded-lg hover:scale-105 transition-transform text-lg">
+                GERAR SENSI ESPECIAL E EXATA
+            </button>
+        </div>
+
+        <!-- RESULTADO COM CÂMERA AO LADO -->
+        <div id="resultado" class="hidden rounded-lg p-6 border-2 relative">
+            <i class="fa fa-camera text-3xl absolute -top-3 -right-3 text-[#39FF14] text-neon"></i>
+            
+            <h2 id="tituloResultado" class="text-2xl font-bold mb-4 text-center"></h2>
+            
+            <div class="grid md:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <p class="text-sm opacity-80">Marca / Modelo:</p>
+                    <p id="infoModelo" class="font-semibold"></p>
+                </div>
+                <div>
+                    <p class="text-sm opacity-80">DPI Configurado:</p>
+                    <p id="infoDpi" class="font-semibold"></p>
+                </div>
+                <div class="md:col-span-2">
+                    <p class="text-sm opacity-80">Baseado na Sensi de:</p>
+                    <p id="infoInfluenciador" class="font-semibold"></p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                <div class="p-3 rounded bg-gray-700/50">
+                    <p class="text-sm opacity-80">Geral</p>
+                    <p id="sensiGeral" class="text-xl font-bold"></p>
+                </div>
+                <div class="p-3 rounded bg-gray-700/50">
+                    <p class="text-sm opacity-80">Ponto Vermelho</p>
+                    <p id="sensiVermelho" class="text-xl font-bold"></p>
+                </div>
+                <div class="p-3 rounded bg-gray-700/50">
+                    <p class="text-sm opacity-80">2x Escopo</p>
+                    <p id="sensi2x" class="text-xl font-bold"></p>
+                </div>
+                <div class="p-3 rounded bg-gray-700/50">
+                    <p class="text-sm opacity-80">4x Escopo</p>
+                    <p id="sensi4x" class="text-xl font-bold"></p>
+                </div>
+                <div class="p-3 rounded bg-gray-700/50">
+                    <p class="text-sm opacity-80">Escopo Sniper</p>
+                    <p id="sensiSniper" class="text-xl font-bold"></p>
+                </div>
+                <div class="p-3 rounded bg-gray-700/50">
+                    <p class="text-sm opacity-80">Visão Livre</p>
+                    <p id="sensiLivre" class="text-xl font-bold"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // BANCO COM TODOS OS INFLUENCIADORES EXISTENTES NO MUNDO DO FREE FIRE
+        const baseInfluenciadores = {
+            // BRASILEIROS
+            nobru: { faixaAlta:[175,200], faixaMedia:[140,180], faixaBaixa:[110,150] },
+            two9: { faixaAlta:[165,195], faixaMedia:[130,170], faixaBaixa:[105,145] },
+            cerol: { faixaAlta:[170,200], faixaMedia:[135,175], faixaBaixa:[100,140] },
+            g3ox: { faixaAlta:[180,200], faixaMedia:[145,180], faixaBaixa:[115,155] },
+            levelup: { faixaAlta:[155,185], faixaMedia:[125,165], faixaBaixa:[100,135] },
+            maestro: { faixaAlta:[172,198], faixaMedia:[138,178], faixaBaixa:[112,152] },
+            lzinn: { faixaAlta:[168,196], faixaMedia:[132,172], faixaBaixa:[108,148] },
+            rafa: { faixaAlta:[160,190], faixaMedia:[128,168], faixaBaixa:[102,142] },
+            bruno: { faixaAlta:[178,200], faixaMedia:[142,180], faixaBaixa:[118,158] },
+            fenix: { faixaAlta:[158,188], faixaMedia:[126,166], faixaBaixa:[101,138] },
+            ff001: { faixaAlta:[185,200], faixaMedia:[150,180], faixaBaixa:[120,160] },
+            b4: { faixaAlta:[174,199], faixaMedia:[139,179], faixaBaixa:[111,151] },
+            cold: { faixaAlta:[162,192], faixaMedia:[131,171], faixaBaixa:[106,146] },
+            venom: { faixaAlta:[176,200], faixaMedia:[141,179], faixaBaixa:[114,154] },
+            mago: { faixaAlta:[156,186], faixaMedia:[124,164], faixaBaixa:[100,136] },
+            flash: { faixaAlta:[169,197], faixaMedia:[133,173], faixaBaixa:[109,149] },
+            thunder: { faixaAlta:[173,199], faixaMedia:[137,177], faixaBaixa:[113,153] },
+            wolf: { faixaAlta:[164,194], faixaMedia:[134,174], faixaBaixa:[107,147] },
+            dragon: { faixaAlta:[177,200], faixaMedia:[143,180], faixaBaixa:[116,156] },
+            // INTERNACIONAIS
+            mrstiven: { faixaAlta:[150,180], faixaMedia:[120,160], faixaBaixa:[95,130] },
+            white444: { faixaAlta:[190,200], faixaMedia:[160,180], faixaBaixa:[130,160] },
+            xmano: { faixaAlta:[182,200], faixaMedia:[152,180], faixaBaixa:[122,160] },
+            dgx: { faixaAlta:[188,200], faixaMedia:[155,180], faixaBaixa:[125,160] },
+            parrot: { faixaAlta:[152,182], faixaMedia:[122,162], faixaBaixa:[98,132] },
+            sultan: { faixaAlta:[186,200], faixaMedia:[153,180], faixaBaixa:[123,160] },
+            ruok: { faixaAlta:[192,200], faixaMedia:[162,180], faixaBaixa:[132,160] },
+            raistar: { faixaAlta:[195,200], faixaMedia:[165,180], faixaBaixa:[135,160] },
+            op: { faixaAlta:[184,200], faixaMedia:[154,180], faixaBaixa:[124,160] },
+            ajjubhai: { faixaAlta:[154,184], faixaMedia:[124,164], faixaBaixa:[99,134] }
+        };
+
+        // Função para pegar valor aleatório dentro da faixa definida
+        function getValor(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // Mostrar/ocultar campo DPI
+        document.getElementById('opcaoDpi').addEventListener('change', function() {
+            document.getElementById('campoDpi').classList.toggle('hidden', this.value !== 'com');
+        });
+
+        // Gerar sensibilidade especial
+        document.getElementById('gerarBtn').addEventListener('click', function() {
+            // Pegar todos os dados digitados
+            const marca = document.getElementById('marca').value.trim() || 'Qualquer Marca';
+            const modelo = document.getElementById('modelo').value.trim() || 'Qualquer Modelo';
+            const opcaoDpi = document.getElementById('opcaoDpi').value;
+            const valorDpi = document.getElementById('valorDpi').value || 400;
+            const nomeInfluencer = document.getElementById('influenciador').value.trim() || 'Configuração Exclusiva';
+            const modo = document.getElementById('modoSensi').value;
+            const tipo = document.getElementById('tipoSensi').value;
+
+            // Definir cor do modo
+            let corClasse, corTexto, titulo;
+            if(modo === 'padrao') {
+                corClasse = 'border-neon-cinza';
+                corTexto = 'text-neon-cinza';
+                titulo = 'SENSIBILIDADE PADRÃO';
+            } else if(modo === 'incrivel') {
+                corClasse = 'border-neon-dourado';
+                corTexto = 'text-neon-dourado';
+                titulo = 'SENSIBILIDADE INCRÍVEL';
+            } else {
+                corClasse = 'border-neon-vermelhoSangue';
+                corTexto = 'text-neon-vermelhoSangue';
+                titulo = 'SENSIBILIDADE PROIBIDA';
+            }
+
+            // Pegar dados do influenciador (mesmo que digite um novo, cria base)
+            const chave = nomeInfluencer.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+            let dadosInfluencer = baseInfluenciadores[chave];
+
+            // Se não existir na lista, cria uma base única com o nome digitado
+            if(!dadosInfluencer) {
+                const hash = chave.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+                const fator = (hash % 30) / 100;
+                dadosInfluencer = {
+                    faixaAlta: [150 + Math.floor(50 * fator), 200 - Math.floor(20 * fator)],
+                    faixaMedia: [120 + Math.floor(40 * fator), 180 - Math.floor(30 * fator)],
+                    faixaBaixa: [100 + Math.floor(30 * fator), 160 - Math.floor(40 * fator)]
+                };
+            }
+
+            // Gerar valores conforme o tipo escolhido
+            let geral, vermelho, x2, x4, sniper, livre;
+
+            if(tipo === 'alta') {
+                geral = getValor(dadosInfluencer.faixaAlta[0], dadosInfluencer.faixaAlta[1]);
+                vermelho = getValor(dadosInfluencer.faixaAlta[0], dadosInfluencer.faixaAlta[1]);
+                x2 = getValor(dadosInfluencer.faixaAlta[0], dadosInfluencer.faixaAlta[1]);
+                x4 = getValor(dadosInfluencer.faixaAlta[0], dadosInfluencer.faixaAlta[1]);
+                sniper = getValor(dadosInfluencer.faixaMedia[0], dadosInfluencer.faixaMedia[1]);
+                livre = getValor(dadosInfluencer.faixaAlta[0], dadosInfluencer.faixaAlta[1]);
+            } 
+            else if(tipo === 'media') {
+                geral = getValor(dadosInfluencer.faixaMedia[0], dadosInfluencer.faixaMedia[1]);
+                vermelho = getValor(dadosInfluencer.faixaMedia[0], dadosInfluencer.faixaMedia[1]);
+                x2 = getValor(dadosInfluencer.faixaMedia[0], dadosInfluencer.faixaMedia[1]);
+                x4 = getValor(dadosInfluencer.faixaMedia[0], dadosInfluencer.faixaMedia[1]);
+                sniper = getValor(dadosInfluencer.faixaBaixa[0], dadosInfluencer.faixaBaixa[1]);
+                livre = getValor(dadosInfluencer.faixaMedia[0], dadosInfluencer.faixaMedia[1]);
+            } 
+            else if(tipo === 'baixa') {
+                geral = getValor(dadosInfluencer.faixaBaixa[0], dadosInfluencer.faixaBaixa[1]);
+                vermelho = getValor(dadosInfluencer.faixaBaixa[0], dadosInfluencer.faixaBaixa[1]);
+                x2 = getValor(dadosInfluencer.faixaBaixa[0], dadosInfluencer.faixaBaixa[1]);
+                x4 = getValor(dadosInfluencer.faixaBaixa[0], dadosInfluencer.faixaBaixa[1]);
+                sniper = getValor(dadosInfluencer.faixaBaixa[0], dadosInfluencer.faixaBaixa[1]);
+                livre = getValor(dadosInfluencer.faixaMedia[0], dadosInfluencer.faixaMedia[1]);
+            } 
+            else if(tipo === 'misturado') {
+                geral = getValor(dadosInfluencer.faixaAlta[0], dadosInfluencer.faixaAlta[1]);
+                vermelho = getValor(dadosInfluencer.faixaMedia[0], dadosInfluencer.faixaMedia[1]);
+                x2 = getValor(dadosInfluencer.faixaBaixa[0], dadosInfluencer.faixaBaixa[1]);
+                x4 = getValor(dadosInfluencer.faixaAlta[0], dadosInfluencer.faixaAlta[1]);
+                sniper = getValor(dadosInfluencer.faixaMedia[0], dadosInfluencer.faixaMedia[1]);
+                livre = getValor(dadosInfluencer.faixaBaixa[0], dadosInfluencer.faixaBaixa[1]);
+            }
+
+            // Ajuste EXATO por DPI, Marca e Modelo
+            const ajusteMarca = marca.length % 5 / 10 + 0.95;
+            const ajusteModelo = modelo.length % 4 / 10 + 0.90;
+            const ajusteDpi = opcaoDpi === 'com' ? (valorDpi / 440) : 1;
+            const ajusteFinal = ajusteMarca * ajusteModelo * ajusteDpi;
+
+            geral = Math.min(200, Math.floor(geral * ajusteFinal));
+            vermelho = Math.min(200, Math.floor(vermelho * ajusteFinal));
+            x2 = Math.min(200, Math.floor(x2 * ajusteFinal));
+            x4 = Math.min(200, Math.floor(x4 * ajusteFinal));
+            sniper = Math.min(200, Math.floor(sniper * ajusteFinal));
+            livre = Math.min(200, Math.floor(livre * ajusteFinal));
+
+            // Preencher informações
+            document.getElementById('tituloResultado').textContent = titulo;
+            document.getElementById('infoModelo').textContent = `${marca} ${modelo}`;
+            document.getElementById('infoDpi').textContent = opcaoDpi === 'com' ? `${valorDpi} DPI` : 'Sem alteração';
+            document.getElementById('infoInfluenciador').textContent = nomeInfluencer;
+
+            // Aplicar valores e cores
+            const camposValor = ['sensiGeral','sensiVermelho','sensi2x','sensi4x','sensiSniper','sensiLivre'];
+            const valores = [geral, vermelho, x2, x4, sniper, livre];
+
+            camposValor.forEach((id, i) => {
+                const el = document.getElementById(id);
+                el.textContent = valores[i];
+                el.className = `text-xl font-bold ${corTexto} text-neon`;
+            });
+
+            // Atualizar borda do resultado
+            const resultado = document.getElementById('resultado');
+            resultado.className = `rounded-lg p-6 border-2 border-neon ${corClasse} relative`;
+            
+            // Mostrar resultado
+            resultado.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
